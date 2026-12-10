@@ -49,3 +49,12 @@
   ansible.builtin.copy:
     content: "{{ docker_daemon }}"
     dest: /etc/docker/daemon.json
+# dockerd ignores ip6tables unless ipv6 forwarding is on, so this must land before the handler restarts it
+- name: enable ipv6 forwarding
+  ansible.posix.sysctl:
+    name: net.ipv6.conf.all.forwarding
+    value: 1
+    state: present
+    sysctl_set: true
+    reload: true
+    sysctl_file: /etc/sysctl.d/docker.conf
