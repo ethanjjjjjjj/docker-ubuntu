@@ -7,3 +7,4 @@ docker_daemon: |
   "ip6tables": true,
   "fixed-cidr-v6": "fd23:5f0e:7ddd::/64"
   }
+ubuntu_release: "{{ansible_facts['distribution_release']}}"
