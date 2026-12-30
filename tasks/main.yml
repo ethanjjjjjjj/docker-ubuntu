@@ -40,7 +40,7 @@
       - docker-compose-plugin
       - python3-requests
       - python3-setuptools
-      - docker-compose
+      # - docker-compose
     state: present
     update_cache: true
 
